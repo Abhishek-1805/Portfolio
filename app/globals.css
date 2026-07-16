@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* --- color tokens --- */
+  --color-void: #06060a;         /* near-black cinematic base */
+  --color-void-soft: #0c0c14;    /* elevated dark surface */
+  --color-ember: #ec4899;        /* signature pink accent */
+  --color-ember-deep: #db2777;   /* deep pink edge */
+  --color-purple: #a855f7;       /* mid gradient stop */
+  --color-monitor: #3b82f6;      /* blue accent */
+  --color-paper: #f5f5f7;        /* off-white for text */
+  --color-mist: #9ca3af;         /* muted grey for secondary text */
+  --color-glass: rgba(245, 245, 247, 0.05);
+  --color-glass-border: rgba(245, 245, 247, 0.12);
+  --gradient-signature: linear-gradient(90deg, #ec4899, #a855f7, #3b82f6);
+  --color-void-veil: rgba(6, 6, 10, 0.5);
+  --color-void-soft-veil: rgba(12, 12, 20, 0.5);
+
+  /* --- type tokens --- */
+  --font-display: 'Poppins', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
+
+  /* --- spacing / rhythm --- */
+  --space-unit: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-void);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

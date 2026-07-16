@@ -1,0 +1,276 @@
+.nav {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px clamp(20px, 5vw, 56px);
+  background: rgba(6, 6, 10, 0.45);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.35s ease, background 0.35s ease, padding 0.35s ease;
+}
+
+.navScrolled {
+  background: rgba(6, 6, 10, 0.78);
+  border-bottom-color: var(--color-glass-border);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: var(--gradient-signature);
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+  transition: width 0.1s linear;
+}
+
+.logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.logoMark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--color-void);
+  background: var(--gradient-signature);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logoMark {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.logoMarkGlow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 16px;
+  background: var(--gradient-signature);
+  filter: blur(10px);
+  opacity: 0.55;
+  z-index: -1;
+  animation: logoPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.96); }
+  50% { opacity: 0.7; transform: scale(1.06); }
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-paper);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--color-mist);
+  text-decoration: none;
+  padding-bottom: 6px;
+  transition: color 0.25s ease;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient-signature);
+  transition: right 0.3s ease;
+}
+
+.link:hover {
+  color: var(--color-paper);
+}
+
+.link:hover::after {
+  right: 0;
+}
+
+.linkActive {
+  color: var(--color-paper);
+}
+
+.linkActive::after {
+  right: 0;
+  box-shadow: 0 0 8px rgba(236, 72, 153, 0.5);
+}
+
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-paper);
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: rgba(168, 85, 247, 0.08);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-signature);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.cta:hover {
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(236, 72, 153, 0.3);
+}
+
+.cta:hover::before {
+  opacity: 1;
+}
+
+/* ---------- mobile hamburger ---------- */
+
+.menuToggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--color-glass-border);
+  background: var(--color-glass);
+  cursor: pointer;
+}
+
+.menuToggle span {
+  display: block;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 2px;
+  background: var(--color-paper);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menuToggleOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menuToggleOpen span:nth-child(2) {
+  opacity: 0;
+}
+.menuToggleOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  background: rgba(6, 6, 10, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-glass-border);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.mobileMenuOpen {
+  max-height: 360px;
+}
+
+.mobileLink {
+  padding: 16px clamp(20px, 5vw, 56px);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-mist);
+  text-decoration: none;
+  border-top: 1px solid var(--color-glass-border);
+}
+
+.mobileLink:first-child {
+  border-top: none;
+}
+
+@media (max-width: 860px) {
+  .links {
+    display: none;
+  }
+
+  .cta span {
+    display: none;
+  }
+
+  .cta {
+    padding: 10px 12px;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: flex;
+  }
+}

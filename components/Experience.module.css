@@ -1,0 +1,124 @@
+.section {
+  position: relative;
+  z-index: 2;
+  background: var(--color-void-veil);
+  padding: clamp(80px, 12vh, 140px) clamp(24px, 6vw, 72px);
+  border-top: 1px solid var(--color-glass-border);
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-ember);
+  margin-bottom: clamp(14px, 2vw, 20px);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  color: var(--color-paper);
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-ember);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.line {
+  width: 1px;
+  flex: 1;
+  background: var(--color-glass-border);
+  margin: 8px 0;
+}
+
+.item:last-child .line {
+  display: none;
+}
+
+.content {
+  padding-bottom: clamp(40px, 5vw, 56px);
+}
+
+.period {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-monitor);
+  margin-bottom: 10px;
+}
+
+.roleTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  color: var(--color-paper);
+  margin-bottom: 4px;
+}
+
+.org {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-mist);
+  margin-bottom: 16px;
+}
+
+.points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.points li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-mist);
+}
+
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-monitor);
+}
